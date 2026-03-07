@@ -1,0 +1,16 @@
+const express = require('express')
+const postRouter= express.Router()
+const postController = require("../controllers/post.controller")
+const multer = require('multer')
+const upload = multer({storage: multer.memoryStorage()})
+
+
+//api/posts
+
+postRouter.post("/",upload.single('image'), postController.createPostController)
+
+postRouter.get("/",postController.getPostController)
+
+
+
+module.exports = postRouter;
